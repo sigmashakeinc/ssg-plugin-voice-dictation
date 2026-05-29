@@ -1,0 +1,31 @@
+# plugin.toml — SigmaShake plugin manifest for the Voice Dictation plugin.
+#
+# `ssg plugins build` converts this to dist/plugin.json (the canonical, signed
+# manifest the hub stores and the SSG daemon consumes). See:
+# https://docs.sigmashake.com/plugins/manifest-reference
+#
+# Voice Dictation is a standalone, hub-distributed plugin — it is NOT bundled
+# into SSG. Install it from the marketplace:
+#   ssg plugins install voice-dictation
+
+id              = "voice-dictation"
+version         = "0.1.0"
+name            = "Voice Dictation"
+description     = "Local Whisper voice-to-text (large-v3-turbo via whisper.cpp WASM) with a settable hotkey. Dictate anywhere in the dashboard or SigmaShake Desktop; turn the transcript into a complete .rules file."
+category        = "productivity"
+entry           = "index.html"
+min_ssg_version = "0.29.117"
+icon            = "🎙"
+
+# Sidebar entry — the dashboard surfaces this under Tools once the plugin is
+# installed. path MUST stay scoped to /plugins/<id>/.
+[[nav]]
+label   = "Voice Dictation"
+path    = "/plugins/voice-dictation/"
+section = "tools"
+order   = 25
+
+# scripts/build.ts bundles src/main.ts → dist/app.js (Bun, minified ES module)
+# and copies index.html + styles.css. Whatever lands in dist/ is the bundle.
+[build]
+command = "bun run scripts/build.ts"

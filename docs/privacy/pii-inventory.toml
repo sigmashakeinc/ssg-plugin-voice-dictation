@@ -1,0 +1,11 @@
+# sigmashake-voice-dictation — PII inventory
+#
+# No PII surfaces — sigmashake-voice-dictation is a stateless service (no D1/KV/R2/sqlite
+# storage of identifying data). This file exists to satisfy the privacy
+# dimension's inventory signal and to make the no-PII status explicit
+# (rather than implicit).
+
+[meta]
+service = "sigmashake-voice-dictation"
+last_reviewed = "2026-05-27"
+pii_status = "none"

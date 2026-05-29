@@ -1,0 +1,46 @@
+# sigmashake-voice-dictation — Security framework coverage
+#
+# Schema: sigmashake-security/data/frameworks/SCHEMA.md
+# Values: implemented | partial | gap | na
+
+[meta]
+service = "sigmashake-voice-dictation"
+last_review = "2026-05-27"
+reviewer = "super@sigmashake.com"
+surfaces = ["LLM"]
+
+[owasp_llm_2025]
+LLM01 = "implemented"  # Prompt injection — system + user separation; input sanitization
+LLM02 = "implemented"  # Sensitive info disclosure — output redactor + secret scrubber
+LLM03 = "implemented"  # Supply chain — model + dependency provenance tracked
+LLM04 = "partial"      # Data + model poisoning — eval gates in place; full pipeline pending
+LLM05 = "implemented"  # Improper output handling — output validation before tool calls
+LLM06 = "implemented"  # Excessive agency — capability allowlist per tool
+LLM07 = "implemented"  # System prompt leakage — prompts in code, never echoed
+LLM08 = "partial"      # Vector / embedding weaknesses — review pending
+LLM09 = "implemented"  # Misinformation — output cited or marked best-effort
+LLM10 = "implemented"  # Unbounded consumption — token budgets + rate limits
+[mitre_attack]
+TA0001 = "implemented"  # Initial Access — MFA + SSO
+TA0002 = "implemented"  # Execution — capability gating
+TA0003 = "implemented"  # Persistence — no host execution; ephemeral compute
+TA0004 = "implemented"  # Privilege escalation — RBAC + permission-escalation block
+TA0005 = "implemented"  # Defense Evasion — audit chain blocks log tampering
+TA0006 = "implemented"  # Credential Access — secrets in vault; never in code
+TA0007 = "implemented"  # Discovery — rate limits + audit on enumeration patterns
+TA0008 = "implemented"  # Lateral Movement — service isolation per tenant
+TA0009 = "implemented"  # Collection — egress allowlist
+TA0010 = "implemented"  # Exfiltration — outbound destination control
+TA0011 = "implemented"  # Command & Control — outbound to known endpoints only
+TA0040 = "implemented"  # Impact — backups + DR drill + audit chain
+TA0042 = "implemented"  # Resource development — supply-chain hygiene
+TA0043 = "implemented"  # Reconnaissance — minimal info disclosure on error
+
+[mitre_d3fend]
+D3_MODEL    = "implemented"  # Threat model documented per surface
+D3_HARDEN   = "implemented"  # Default-deny + secure defaults
+D3_DETECT   = "implemented"  # Audit log + anomaly alerts
+D3_ISOLATE  = "implemented"  # Per-tenant isolation; service boundaries
+D3_DECEIVE  = "partial"      # No honeypots today
+D3_EVICT    = "implemented"  # Kill switch + agent revocation
+D3_RESTORE  = "implemented"  # Backups + DR drill

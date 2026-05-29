@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>Voice Dictation · SigmaShake</title>
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <div id="vd-root">
+      <header class="vd-toolbar">
+        <h1>Voice Dictation</h1>
+        <p>
+          Press your hotkey and speak — local
+          <strong>Whisper</strong> (the same <code>large-v3-turbo</code> model as
+          SigmaShake Voice) transcribes on your machine, no cloud, no API key.
+          Turn the transcript into a complete <code>.rules</code> file with the
+          deterministic matcher.
+        </p>
+      </header>
+      <main id="vd-main"></main>
+      <footer class="vd-footer">
+        <span class="vd-footer-tag">plugin</span>
+        <span>voice-dictation v<span id="vd-version">0.1.0</span></span>
+        <span class="vd-footer-sep">·</span>
+        <a href="/">Back to dashboard</a>
+      </footer>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

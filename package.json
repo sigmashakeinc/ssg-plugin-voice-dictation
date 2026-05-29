@@ -1,0 +1,24 @@
+{
+  "name": "sigmashake-voice-dictation",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "SigmaShake voice dictation plugin — local Whisper (large-v3-turbo via whisper.cpp WASM) speech-to-text with a settable hotkey, surfaced in the SSG dashboard and SigmaShake Desktop. Transcripts feed the deterministic .rules matcher.",
+  "bin": {
+    "sigmashake-voice-dictation": "tools/voice-dictation-cli.ts"
+  },
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "fetch:wasm": "bun run scripts/fetch-wasm.ts",
+    "install:local": "bun run scripts/install-local.ts",
+    "clean": "bun run scripts/clean.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "fix": "biome check --write ."
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "typescript": "5.9.2"
+  }
+}

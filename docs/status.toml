@@ -1,0 +1,24 @@
+# sigmashake-voice-dictation — Status-page components owned by this service.
+#
+# status.sigmashake.com aggregates components from every service. This file
+# declares which components sigmashake-voice-dictation owns.
+
+[meta]
+service = "sigmashake-voice-dictation"
+status_page = "https://status.sigmashake.com"
+last_reviewed = "2026-05-27"
+
+[[components]]
+id = "voice-dictation-primary"
+label = "Sigmashake Voice Dictation — Primary Surface"
+description = "Headline endpoint and primary user-visible path"
+# health_probe = n/a (no public HTTP surface)
+slo_ref = "availability.service"
+severity_on_down = "P1"
+
+[[components]]
+id = "voice-dictation-correctness"
+label = "Sigmashake Voice Dictation — Correctness"
+description = "Data-loss + correctness invariants — any breach is a security/data incident"
+slo_ref = "correctness.no_data_loss"
+severity_on_down = "P1"
