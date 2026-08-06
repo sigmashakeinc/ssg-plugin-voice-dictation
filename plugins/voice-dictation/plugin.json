@@ -1,0 +1,21 @@
+{
+  "id": "voice-dictation",
+  "version": "0.1.1",
+  "name": "Voice Dictation",
+  "description": "Local Whisper voice-to-text (large-v3-turbo via whisper.cpp WASM) with a settable hotkey. Dictate anywhere in the dashboard or SigmaShake Desktop; turn the transcript into a complete .rules file.",
+  "entry": "index.html",
+  "artifact_url": "https://github.com/sigmashakeinc/ssg-plugin-voice-dictation/releases/download/voice-dictation-v0.1.1/voice-dictation-v0.1.1.tar.gz",
+  "artifact_sha256": "ebf5ebe494f7840ac596c8786912567a89f65ef5b877838dbf0a2400cb06708e",
+  "artifact_signature": "4c8958540ccafbb71b7ab9b4a99f2bf81eaa4dacfc0b602a4ae0143a52f5e68ae0ae6f286a3f3be8ede54d2278d9116667cf1f6f3f5621ab872d51030bdf690d",
+  "signing_fingerprint": "302a300506032b657003210078fd845619e68fb2b27f30aed0a75381e948922e9af56273e53d79351a2d5818",
+  "min_ssg_version": "0.29.117",
+  "nav": [
+    {
+      "label": "Voice Dictation",
+      "path": "/plugins/voice-dictation/",
+      "section": "tools",
+      "order": 25
+    }
+  ],
+  "icon": "🎙"
+}
